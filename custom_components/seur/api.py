@@ -149,6 +149,12 @@ class SEURApiClient:
                 await self.async_login()
                 status, payload = await self._fetch_inbox()
         if (
+            status == 200
+            and isinstance(payload, dict)
+            and payload.get("codigo_error") == _NO_SHIPMENTS_CODE
+        ):
+            return {"incoming": [], "outgoing": []}
+        if (
             status != 200
             or not isinstance(payload, dict)
             or payload.get("codigo_error")
@@ -183,6 +189,8 @@ class SEURApiClient:
     def _headers(self) -> dict[str, str]:
         return {**_BROWSER_HEADERS, "Authorization": f"Bearer {self._token}"}
 
+
+_NO_SHIPMENTS_CODE = "ERR_CNSPLI_001"
 
 _BROWSER_HEADERS = {
     "Content-Type": "application/json",

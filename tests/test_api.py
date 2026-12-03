@@ -112,6 +112,27 @@ async def test_inbox_requires_both_collections():
         await client.async_get_parcels()
 
 
+async def test_account_without_shipments_returns_empty_lists():
+    session = MagicMock()
+    session.post = MagicMock(
+        side_effect=[
+            response(200, TOKEN),
+            response(200, PROFILE),
+            response(
+                200,
+                {
+                    "codigo_error": "ERR_CNSPLI_001",
+                    "msg_error": "No existen envios para ese usuario",
+                    "recibidos": None,
+                    "enviados": None,
+                },
+            ),
+        ]
+    )
+    client = SEURApiClient(EMAIL, "password", session)
+    assert await client.async_get_parcels() == {"incoming": [], "outgoing": []}
+
+
 @pytest.mark.parametrize(
     ("profile", "error"),
     [
