@@ -18,6 +18,7 @@ from custom_components.seur.const import (
     ParcelStatus,
 )
 from custom_components.seur.coordinator import (
+    _ANCHOR_SLACK,
     SEURCoordinator,
     _hottest_tier_minutes,
     _in_quiet_window,
@@ -154,7 +155,7 @@ def test_polling_helpers_cover_anchors_and_planned_windows():
     stagger = _stagger_minutes("entry")
     late = datetime(2026, 9, 21, 23, 59 - stagger, tzinfo=UTC)
     assert late + _next_update_interval(late, MID_INTERVAL_MINUTES, "entry") == (
-        datetime(2026, 9, 22, 0, tzinfo=UTC)
+        datetime(2026, 9, 22, 0, tzinfo=UTC) + _ANCHOR_SLACK
     )
     soon = {
         "status": ParcelStatus.OUT_FOR_DELIVERY,
@@ -288,3 +289,16 @@ async def test_a_parcel_the_delivered_list_leaves_out_still_fires_delivered(hass
         "SEUR-TEST-B",
     ]
     assert len(coordinator.delivered) == 1
+
+
+def test_a_poll_just_before_an_anchor_does_not_loop():
+    # Home Assistant can fire the anchor poll up to a second early; its
+    # follow-up must still land past the anchor, not a moment later.
+    for anchor in (
+        datetime(2026, 1, 2, 0, 0, tzinfo=UTC),
+        datetime(2026, 1, 2, 6, 0, tzinfo=UTC),
+    ):
+        early = anchor - timedelta(milliseconds=500)
+        interval = _next_update_interval(early, HOT_INTERVAL_MINUTES, "entry-1")
+        assert interval is not None
+        assert early + interval - timedelta(seconds=1) > anchor
