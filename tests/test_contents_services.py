@@ -4,6 +4,8 @@ from unittest.mock import AsyncMock, patch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.event import async_track_state_change_event
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -274,3 +276,22 @@ async def test_removing_the_entry_removes_its_store(hass, hass_storage):
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert key not in hass_storage
+
+
+async def test_a_contents_change_reaches_the_list_sensor(hass):
+    """The sensor publishes the parcel dicts themselves, so they must be new."""
+    entry = await _setup(hass)
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "sensor", DOMAIN, f"{entry.entry_id}_incoming_parcels"
+    )
+    changes = []
+    async_track_state_change_event(hass, entity_id, changes.append)
+
+    await _call(hass, {CONF_TRACKING_CODE: ACTIVE_CODE, "contents": "Running shoes"})
+
+    assert len(changes) == 1
+    assert changes[0].data["old_state"].attributes["parcels"][0]["contents"] is None
+    assert (
+        changes[0].data["new_state"].attributes["parcels"][0]["contents"]
+        == "Running shoes"
+    )
