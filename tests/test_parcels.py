@@ -37,6 +37,9 @@ def test_normalizes_full_raw_data_and_reverses_history():
     }
     parcel = normalize_parcel(raw, include_history=True)
     assert parcel["barcode"] == "SEUR-TEST-0001"
+    assert parcel["url"] == (
+        "https://www.seur.com/livetracking/?segOnlineIdentificador=SEUR-TEST-0001"
+    )
     assert parcel["status"] is ParcelStatus.OUT_FOR_DELIVERY
     assert parcel["sender"] == "Synthetic Sender"
     assert parcel["receiver"] == "Synthetic Recipient"

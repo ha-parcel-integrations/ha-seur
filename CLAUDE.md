@@ -61,9 +61,10 @@ SEUR is an account-inbox integration. A credential rejection starts reauth;
 all other API failures remain retryable. Runtime-only authentication state and
 the account identifier are never stored in the config entry. The feed supplies
 received and sent packages separately, so outgoing sensors/events are derived
-from that envelope only. Weight and optional history are supported; ETA,
-addresses and URLs deliberately remain `None` pending safe evidence; the
-pickup point is its name only. Unknown statuses warn with the SEUR code; unknown payload structures emit redacted warnings (field types only).
+from that envelope only. Weight and optional history are supported; ETA and
+addresses deliberately remain `None` pending safe evidence; the pickup point is
+its name only. `url` is the public miSEUR lookup built from `clave_envio`; it
+opens in a browser but a script meets the bot wall, so never fetch it. Unknown statuses warn with the SEUR code; unknown payload structures emit redacted warnings (field types only).
 
 ## Options and reloads
 

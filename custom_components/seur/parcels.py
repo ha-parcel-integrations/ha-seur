@@ -16,6 +16,7 @@ from .const import (
     DEFAULT_DELIVERED_FILTER_AMOUNT,
     DEFAULT_DELIVERED_FILTER_TYPE,
     HISTORY_MAX_EVENTS,
+    TRACKING_URL,
     ParcelStatus,
 )
 
@@ -303,7 +304,7 @@ def normalize_parcel(
         "planned_to": planned_to,
         "pickup": pickup,
         "pickup_point": _pickup_point(raw.get("destinatario")) if pickup else None,
-        "url": None,
+        "url": TRACKING_URL.format(tracking_code=barcode),
         "weight": float(weight) if weight is not None else None,
         "dimensions": None,
         "history": build_history(events) if include_history else None,

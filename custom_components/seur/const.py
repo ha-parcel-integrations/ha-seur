@@ -46,7 +46,7 @@ KNOWN_CAPABILITIES = frozenset(
 
 # Only confirmed safe values are advertised. ETA stays unavailable until a
 # live payload establishes it.
-CAPABILITIES = frozenset({"weight", "pickup_point", "history"})
+CAPABILITIES = frozenset({"weight", "pickup_point", "url", "history"})
 
 # Fields not confirmed yet — the docs site shows them as "awaiting data".
 # Move a field into the declaration above once a real parcel shows it.
@@ -73,6 +73,9 @@ TOKEN_URL = (
 )
 ACCOUNT_URL = "https://www.seur.com/miseur-contratacion/backend/consultarDatosUsuario"
 INBOX_URL = "https://www.seur.com/miseur-contratacion/backend/consultarMisEnvios"
+TRACKING_URL = (
+    "https://www.seur.com/livetracking/?segOnlineIdentificador={tracking_code}"
+)
 
 # Delivered-parcels retention: keep delivered parcels visible for the last N
 # days, or keep only the N most recent — identical across the suite.
