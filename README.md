@@ -114,16 +114,18 @@ Standard HA removal applies: **Settings → Devices & Services → SEUR → ⋮ 
 
 | Entity | Description |
 |---|---|
-| `sensor.seur_incoming_parcels` | Number of active incoming parcels, full list under `parcels` |
-| `sensor.seur_outgoing_parcels` | Number of active outgoing parcels, full list under `parcels` |
-| `sensor.seur_outgoing_delivered_parcels` | Recently delivered outgoing parcels (see the retention option) |
-| `sensor.seur_en_route_to_pickup_point` | Incoming parcels on their way to a pickup point that have not arrived yet |
-| `sensor.seur_awaiting_pickup` | Incoming parcels that are ready to collect at a pickup point |
-| `sensor.seur_parcel_<code>` | One per active incoming parcel; state is the canonical status and attributes carry the normalised parcel |
-| `sensor.seur_next_delivery` | Present but empty until SEUR supplies a confirmed delivery time |
-| `sensor.seur_delivered_parcels` | Recently delivered incoming packages (see the retention option) |
-| `calendar.seur_deliveries` | Read-only calendar of expected deliveries, no extra API calls |
-| `sensor.seur_last_successful_update` | Diagnostic: when SEUR was last polled successfully |
+| `sensor.seur_account_incoming_parcels` | Number of active incoming parcels, full list under `parcels` |
+| `sensor.seur_account_outgoing_parcels` | Number of active outgoing parcels, full list under `parcels` |
+| `sensor.seur_account_outgoing_delivered_parcels` | Recently delivered outgoing parcels (see the retention option) |
+| `sensor.seur_account_en_route_to_pickup_point` | Incoming parcels on their way to a pickup point that have not arrived yet |
+| `sensor.seur_account_awaiting_pickup` | Incoming parcels that are ready to collect at a pickup point |
+| `sensor.seur_account_parcel_<code>` | One per active incoming parcel; state is the canonical status and attributes carry the normalised parcel |
+| `sensor.seur_account_next_delivery` | Present but empty until SEUR supplies a confirmed delivery time |
+| `sensor.seur_account_delivered_parcels` | Recently delivered incoming packages (see the retention option) |
+| `calendar.seur_account_deliveries` | Read-only calendar of expected deliveries, no extra API calls |
+| `sensor.seur_account_last_successful_update` | Diagnostic: when SEUR was last polled successfully |
+
+With several accounts, rename the devices to tell them apart. Entities created before 2.0.3 keep their old entity IDs.
 
 A delivered incoming parcel moves from its per-parcel sensor to the delivered summary automatically. Outgoing parcels are represented by summary sensors only.
 
