@@ -106,7 +106,7 @@ requires a session a script can't hold) and that the *official* developer key
 is reachable by a private individual — `key_access: consumer` in the research
 doc's front matter, not `business`. A `business`-gated key is a wall, not a
 BYO key, whatever the portal's own copy claims (see
-`carrier-research/CLAUDE.md`'s "Standing rulings").
+`carrier-research/AGENTS.md`'s "Standing rulings").
 
 ## Incoming and outgoing parcels
 
@@ -202,7 +202,7 @@ backoff, delivered-skip) is spelled out below.
 
 A carrier that genuinely throttles or soft-bans traffic harder than the 429
 backoff handles is a documented, local divergence from this in that one
-repo's own `CLAUDE.md` — not a generator flag.
+repo's own `AGENTS.md` — not a generator flag.
 
 ## Module layout
 
